@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Mapa Mog Proleća</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f5f5f7;
+text-align:center;
+padding:30px;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+.map{
+display:grid;
+grid-template-columns: repeat(4, 180px);
+gap:20px;
+justify-content:center;
+margin-top:30px;
+}
+
+.zone{
+background:white;
+border-radius:12px;
+padding:20px;
+cursor:pointer;
+border:3px solid #ddd;
+transition:0.2s;
+}
+
+.zone:hover{
+transform:scale(1.05);
+}
+
+.green{border-color:#3cb371;}
+.yellow{border-color:#f4c542;}
+.red{border-color:#e74c3c;}
+
+.controls{
+margin-top:10px;
+}
+
+.controls button{
+margin:4px;
+padding:6px 10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.btn-green{background:#3cb371;color:white;}
+.btn-yellow{background:#f4c542;}
+.btn-red{background:#e74c3c;color:white;}
+
+#result{
+margin-top:40px;
+background:white;
+padding:20px;
+border-radius:10px;
+display:none;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌸 Mapa Mog Proleća</h1>
+<p>Klikni na svaku zonu i označi stanje balansa.</p>
+
+<div class="map">
+
+<div class="zone" data-zone="odnosi">
+<h3>💞 Odnosi</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+<div class="zone" data-zone="dom">
+<h3>🏡 Dom</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+<div class="zone" data-zone="posao">
+<h3>💼 Posao</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+<div class="zone" data-zone="finansije">
+<h3>💰 Finansije</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+<div class="zone" data-zone="zdravlje">
+<h3>🧘 Zdravlje</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+<div class="zone" data-zone="emocije">
+<h3>💓 Emocije</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+<div class="zone" data-zone="prijatelji">
+<h3>👥 Prijatelji</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+<div class="zone" data-zone="licni-rast">
+<h3>🌱 Lični rast</h3>
+<div class="controls">
+<button class="btn-green" onclick="setState(event,'green')">🟢</button>
+<button class="btn-yellow" onclick="setState(event,'yellow')">🟡</button>
+<button class="btn-red" onclick="setState(event,'red')">🔴</button>
+</div>
+</div>
+
+</div>
+
+<button onclick="showResult()" style="margin-top:30px;padding:10px 20px;font-size:16px;">
+Prikaži Moj Balans
+</button>
+
+<div id="result"></div>
+
+<script>
+
+let states={}
+
+function setState(event,color){
+
+const zone=event.target.closest(".zone")
+
+zone.classList.remove("green","yellow","red")
+zone.classList.add(color)
+
+const name=zone.dataset.zone
+states[name]=color
+
+}
+
+function showResult(){
+
+let green=0
+let yellow=0
+let red=0
+
+Object.values(states).forEach(v=>{
+if(v==="green")green++
+if(v==="yellow")yellow++
+if(v==="red")red++
+})
+
+let message=""
+
+if(green>=5){
+message="Tvoj život ima dobar balans. Fokusiraj se na male korekcije."
+}
+else if(red>=3){
+message="Postoje oblasti koje traže pažnju ovog proleća."
+}
+else{
+message="U procesu si vraćanja balansa. Izaberi jednu oblast i posveti joj energiju."
+}
+
+const resultDiv=document.getElementById("result")
+
+resultDiv.style.display="block"
+
+resultDiv.innerHTML=`
+<h2>📊 Tvoj Rezultat</h2>
+<p>🟢 stabilno: ${green}</p>
+<p>🟡 u procesu: ${yellow}</p>
+<p>🔴 treba pažnje: ${red}</p>
+<p style="margin-top:20px;font-weight:bold">${message}</p>
+<p style="margin-top:20px">🌙 Tačka balansa: izaberi jednu crvenu zonu i posveti joj energiju tokom ovog lunarnog ciklusa.</p>
+`
+
+}
+
+</script>
+
+</body>
+</html>
